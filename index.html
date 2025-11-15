@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Анімація</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        #box {
+            width: 100px;
+            height: 100px;
+            background: dodgerblue;
+            margin: 40px auto;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Анімація на JavaScript</h1>
+
+<div id="box"></div>
+
+<button id="move">Рух</button>
+<button id="grow">Збільшити</button>
+<button id="rotate">Обертання</button>
+<button id="reset">Скинути</button>
+
+<script>
+    const box = document.getElementById("box");
+    let moved = false;
+    let grown = false;
+    let rotated = false;
+
+    document.getElementById("move").addEventListener("click", () => {
+        moved = !moved;
+        box.style.left = moved ? "150px" : "0px";
+    });
+
+    document.getElementById("grow").addEventListener("click", () => {
+        grown = !grown;
+        box.style.width = grown ? "200px" : "100px";
+        box.style.height = grown ? "200px" : "100px";
+    });
+
+    document.getElementById("rotate").addEventListener("click", () => {
+        rotated = !rotated;
+        box.style.transform = rotated ? "rotate(180deg)" : "rotate(0deg)";
+    });
+
+    document.getElementById("reset").addEventListener("click", () => {
+        moved = grown = rotated = false;
+        box.style.left = "0px";
+        box.style.width = "100px";
+        box.style.height = "100px";
+        box.style.transform = "rotate(0deg)";
+    });
+</script>
+
+</body>
+</html>
